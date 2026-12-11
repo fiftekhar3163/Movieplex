@@ -1,17 +1,35 @@
-﻿# MOVIEPLEX
+# MOVIEPLEX
 
-A web application to get movie poster and details on search.
+A web app that finds a movie by name and shows its poster, year, running time, story and genres.
 
-## Demo
+## Live demo
 
-Click [here](https://fiftekhar3163.github.io/Movieplex/) to view the site.
+[fiftekhar3163.github.io/Movieplex](https://fiftekhar3163.github.io/Movieplex/)
 
-## Feaatures
+## Features
 
-- **Search**: Use search bar for searching movies by name.
-- **Movie-list**: User will get the list of the movies as dropdown menue.
-- **3-Way-Search**:
+- **Search:** type part of a movie's name to search the collection of 26 movies.
+- **Movie list:** matching titles show in a dropdown as you type.
+- **3-way search:**
+  1. Type a movie name and press `Enter`.
+  2. Pick a movie from the dropdown.
+  3. Type a movie name and click the **Search** button.
+- **Closest match:** a partial name shows the first matching movie and says how many matched.
+- **Not found:** a name that matches nothing gets a clear message.
+- **Works on phones:** the poster and details stack on small screens.
 
-1.  User can write the movie name and simply press `enter` to get the output
-2.  User can select the movie name from `dropdown-menue` to get the output.
-3.  User can write the movie name and click on the `search-button` to get the output.
+## Run it locally
+
+The script uses ES modules, so serve the folder rather than opening `index.html` straight from disk:
+
+```bash
+git clone https://github.com/fiftekhar3163/Movieplex.git
+cd Movieplex
+npx http-server .
+```
+
+Then open the address it prints, such as `http://localhost:8080`.
+
+## Built with
+
+HTML, CSS and plain JavaScript (ES modules). The movie data lives in `assets/script/movies.js`.

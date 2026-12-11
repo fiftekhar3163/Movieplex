@@ -14,6 +14,11 @@ body {
   font-family: Arial, sans-serif;
 }
 
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .container {
   max-width: 800px;
   margin: 0 auto;
@@ -24,7 +29,7 @@ h1 {
   color: transparent;
   /* text-shadow: 0px 0px 0px #7474748c; */
   font-family: sans-serif;
-  font-size: 100px;
+  font-size: clamp(48px, 12vw, 100px);
   font-weight: 900;
   text-align: center;
   width: min-content;
@@ -54,7 +59,7 @@ h1 {
 
 h2 {
   text-align: center;
-  margin-bottom: 5rem;
+  margin: 1rem 0 5rem;
   color: #fff;
   text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 10px #00736e, 0 0 15px #0073e6,
     0 0 15px #007fe6;
@@ -66,6 +71,8 @@ input[type="text"] {
   padding: 10px;
   font-size: 16px;
   border-radius: 5px 0 0 5px;
+  border: none;
+  font-family: inherit;
   background-color: #6f6d6d;
   color: rgb(233, 237, 240);
 }
@@ -92,18 +99,49 @@ input[type="text"] {
   border-radius: 0 5px 5px 0;
 }
 
+.search-container button:hover {
+  background-color: #38e9ec;
+}
+
 .autocomplete-results {
-  margin-top: 10px;
+  margin-top: -40px;
+  margin-bottom: 20px;
+  color: #ffd27a;
+  min-height: 1.2em;
 }
 
 .movie-details {
   margin-top: 20px;
 }
 
-.movie-details img {
-  max-width: 200px;
-  float: left;
-  margin-right: 20px;
+.movie-details-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.movie-details img,
+.poster-missing {
+  width: 200px;
+  max-width: 100%;
+  border-radius: 5px;
+}
+
+.poster-missing {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.info-container h3 {
+  font-size: 2rem;
+  font-weight: 700;
 }
 
 .year-duration,
@@ -131,4 +169,19 @@ input[type="text"] {
   background-color: rgba(250, 214, 214, 0.05);
   border: 0.5px solid rgb(254, 244, 244);
   border-radius: 50px;
+}
+
+@media (max-width: 600px) {
+  .movie-details-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .info-container {
+    text-align: center;
+  }
+
+  .genres {
+    justify-content: center;
+  }
 }

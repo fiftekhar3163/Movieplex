@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Md Fahim Iftekhar" />
-    <meta name="description" content="Social" />
+    <meta name="description" content="Movieplex: search a movie by name to see its poster, year, running time, story and genres." />
     <meta name="keywords" content="Movies, movie, super" />
     <title>Movieplex</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,6 +15,7 @@
     />
     <link
       href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
     />
     <link
       rel="stylesheet"
@@ -40,13 +41,15 @@
           id="searchInput"
           list="movieTitles"
           placeholder="Search for a movie..."
+          aria-label="Search for a movie"
+          autocomplete="off"
         />
         <datalist id="movieTitles">
           <!-- Movies will be dynamically added here -->
         </datalist>
         <button id="searchButton">Search</button>
       </div>
-      <div id="autocompleteResults" class="autocomplete-results"></div>
+      <div id="autocompleteResults" class="autocomplete-results" aria-live="polite"></div>
       <div id="movieDetails" class="movie-details"></div>
     </div>
 
